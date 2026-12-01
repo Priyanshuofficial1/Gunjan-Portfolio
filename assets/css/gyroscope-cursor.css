@@ -1,0 +1,75 @@
+/* Soft Glow Pointer — Gunjan Bhatt portfolio */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.soft-glow-cursor-enabled,
+  html.soft-glow-cursor-enabled body,
+  html.soft-glow-cursor-enabled a,
+  html.soft-glow-cursor-enabled button,
+  html.soft-glow-cursor-enabled [role="button"],
+  html.soft-glow-cursor-enabled .button,
+  html.soft-glow-cursor-enabled .btn { cursor: none !important; }
+
+  html.soft-glow-cursor-enabled input,
+  html.soft-glow-cursor-enabled textarea,
+  html.soft-glow-cursor-enabled [contenteditable="true"] { cursor: text !important; }
+
+  .soft-glow-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483000;
+    width: 24px;
+    height: 32px;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 180ms ease;
+  }
+  .soft-glow-cursor.is-visible { opacity: 1; }
+
+  .soft-glow-cursor__halo {
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    left: -17px;
+    top: -17px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      rgba(177, 151, 255, 0.25) 0%,
+      rgba(177, 151, 255, 0.15) 28%,
+      rgba(177, 151, 255, 0.06) 54%,
+      rgba(177, 151, 255, 0) 75%);
+    filter: blur(4px);
+    transform: scale(0.86);
+    transition: transform 300ms cubic-bezier(.2,.75,.25,1), opacity 260ms ease;
+  }
+
+  .soft-glow-cursor__arrow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 32px;
+    overflow: visible;
+    filter: drop-shadow(0 1px 1px rgba(35, 28, 48, 0.32)) drop-shadow(0 0 5px rgba(180, 154, 255, 0.72));
+    transform-origin: 1px 1px;
+    transition: filter 220ms ease, transform 220ms ease;
+  }
+  .soft-glow-cursor__arrow path { stroke-linejoin: round; stroke-linecap: round; }
+  .soft-glow-cursor__arrow .cursor-arrow__outline { fill: #292532; stroke: #292532; stroke-width: 2.2; }
+  .soft-glow-cursor__arrow .cursor-arrow__face { fill: #b49aff; stroke: #fff; stroke-width: 1.15; }
+
+  .soft-glow-cursor.is-hovering .soft-glow-cursor__halo { transform: scale(1.25); }
+  .soft-glow-cursor.is-hovering .soft-glow-cursor__arrow {
+    transform: scale(1.08);
+    filter: drop-shadow(0 1px 1px rgba(35, 28, 48, 0.3)) drop-shadow(0 0 8px rgba(180, 154, 255, 0.9));
+  }
+  .soft-glow-cursor.is-clicking .soft-glow-cursor__halo { animation: soft-glow-pulse 420ms ease-out; }
+
+  @keyframes soft-glow-pulse {
+    0% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1.75); opacity: 0; }
+  }
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .soft-glow-cursor { display: none !important; }
+}
