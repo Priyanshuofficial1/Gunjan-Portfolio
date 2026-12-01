@@ -1,0 +1,7 @@
+node_modules
+.git
+*.bak
+src
+README.md
+Text Portfolio Alexa.txt
+preview.png

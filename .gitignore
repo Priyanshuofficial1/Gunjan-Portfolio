@@ -1,0 +1,5 @@
+node_modules/
+.vercel/
+*.bak
+*.bak-*
+.DS_Store
