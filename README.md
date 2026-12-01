@@ -1,13 +1,15 @@
-# Responsive Portfolio Website Alexa
-## [Watch it on youtube](https://youtu.be/27JtRAI3QO8)
-### Responsive Portfolio Website Alexa
+# Gunjan Bhatt — Portfolio
 
-- Responsive Personal Portfolio Website Using HTML CSS & JavaScript
-- Smooth scrolling in each section.
-- Includes a light and dark mode.
-- Developed first with the Mobile First methodology, then for desktop.
-- Compatible with all mobile devices and with a beautiful and pleasant user interface.
+Personal portfolio website for Gunjan Bhatt.
 
-💙 Join the channel to see more videos like this. [Bedimcode](https://www.youtube.com/c/Bedimcode)
+## Local preview
 
-![preview img](/preview.png)
+This is a static HTML/CSS/JavaScript site. Serve the project root with any static HTTP server, for example:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open http://localhost:4173/.
+
+The Splash Cursor effect is bundled in `assets/vendor/` and loads locally; no runtime build step is required for deployment.
